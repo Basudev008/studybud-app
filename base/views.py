@@ -28,21 +28,20 @@ def loginPage(request):
             messages.error(request, 'User does not exist')
 
         user = authenticate(request, email=email, password=password)
-        print(user)
 
         if user is not None:
             login(request, user)
-            return redirect('home');
+            return redirect('home')
         else:
             messages.error(request, 'Username OR password does not exist')
 
-    context = {'page': page};
+    context = {'page': page}
     return render(request, 'base/login_register.html', context)
 
 
 def logoutUser(request):
     logout(request)
-    return redirect('home');
+    return redirect('home')
 
 def registerPage(request):
     form = MyUserCreationForm()
@@ -121,8 +120,8 @@ def createRoom(request):
             description=request.POST.get('description'),
         )
         return redirect('home')
-    context = {'form' : form, 'topics': topics};
-    return render(request, 'base/room_form.html', context); 
+    context = {'form' : form, 'topics': topics}
+    return render(request, 'base/room_form.html', context) 
 
 @login_required(login_url='/login')
 def updateRoom(request, pk):
@@ -143,8 +142,8 @@ def updateRoom(request, pk):
         room.save()
         return redirect('home')
     
-    context = {'form': form, 'topics' : topics, 'room': room};
-    return render(request, 'base/room_form.html', context);
+    context = {'form': form, 'topics' : topics, 'room': room}
+    return render(request, 'base/room_form.html', context)
 
 @login_required(login_url='/login')
 def deleteRoom(request, pk):
