@@ -248,6 +248,152 @@ a {
   margin-bottom: 3rem;
 }
 
+/*========== FINESSE IMPROVEMENTS ==========*/
+
+/* Better button transitions */
+.btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.btn--main:hover {
+  background-color: #5eb3ca;
+}
+
+/* Input focus styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  transition: all 0.2s ease;
+  border: 1px solid var(--color-dark-light);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-main);
+  box-shadow: 0 0 0 3px rgba(113, 198, 221, 0.1);
+  background-color: rgba(113, 198, 221, 0.02);
+}
+
+/* Smooth message animations */
+.messages {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avatar improvements */
+.avatar img {
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover img {
+  transform: scale(1.05);
+}
+
+/* Room card hover effect */
+.roomListRoom {
+  transition: all 0.3s ease;
+}
+
+.roomListRoom:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Smooth header transitions */
+.header {
+  transition: all 0.3s ease;
+}
+
+.header__search input {
+  transition: all 0.2s ease;
+}
+
+.header__search input:focus {
+  color: var(--color-main);
+}
+
+/* Better dropdown animations */
+.dropdown-menu {
+  transition: all 0.2s ease;
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-menu a {
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  padding-left: 4.5rem;
+}
+
+/* Form improvements */
+form {
+  transition: all 0.3s ease;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+/* Link hover improvements */
+a {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+a:hover {
+  color: #5eb3ca;
+}
+
+/* Better scrollbar styling */
+::-webkit-scrollbar {
+  width: 0.8rem;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray);
+  border-radius: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-light-gray);
+}
+
 .mobile-menuItems {
   display: flex;
   align-items: center;
